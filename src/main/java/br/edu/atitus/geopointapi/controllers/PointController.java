@@ -28,6 +28,18 @@ public class PointController {
         return ResponseEntity.status(201).body(point);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePoint(@PathVariable UUID id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PointEntity> updatePoint(@PathVariable UUID id, @RequestBody PointRequest pointRequest) {
+        PointEntity point = service.update(id, pointRequest);
+        return ResponseEntity.ok(point);
+    }
+
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<String> handleRuntimeException(NoSuchElementException exception) {
         return ResponseEntity

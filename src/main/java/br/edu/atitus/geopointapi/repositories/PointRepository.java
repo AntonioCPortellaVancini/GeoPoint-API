@@ -77,5 +77,24 @@ public class PointRepository {
         }
     }
 
+    public boolean deleteById(UUID id) {
+        String sql = "DELETE FROM points WHERE id = ?";
+        return jdbcTemplate.update(sql, id) > 0;
+    }
 
+    public boolean update(PointEntity point) {
+        String sql = """
+            UPDATE points
+            SET name = ?, description = ?, latitude = ?, longitude = ?
+            WHERE id = ?
+            """;
+        return jdbcTemplate.update(
+                sql,
+                point.getName(),
+                point.getDescription(),
+                point.getLatitude(),
+                point.getLongitude(),
+                point.getId()
+        ) > 0;
+    }
 }

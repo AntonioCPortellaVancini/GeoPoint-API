@@ -50,4 +50,30 @@ public class PointService {
         return repository.insert(point);
     }
 
+    public void delete(UUID id) {
+        if (!repository.deleteById(id))
+            throw new NoSuchElementException("Ponto não localizado com o ID: " + id);
+    }
+
+    public PointEntity update(UUID id, PointRequest pointRequest) {
+        if (pointRequest == null)
+            throw new RuntimeException("Objeto Nulo");
+        if (pointRequest.name() == null || pointRequest.name().isBlank())
+            throw new RuntimeException("Nome Invalido");
+        if (pointRequest.latitude() == null || pointRequest.latitude().compareTo(BigDecimal.valueOf(-90)) < 0 ||
+            pointRequest.latitude().compareTo(BigDecimal.valueOf(90)) > 0)
+            throw new RuntimeException("Latitude Invalida - Intervalo aceito: -90 a 90");
+
+        PointEntity point = findById(id);
+        point.setName(pointRequest.name());
+        point.setDescription(pointRequest.description());
+        point.setLatitude(pointRequest.latitude());
+        point.setLongitude(pointRequest.longitude());
+
+        if (!repository.update(point))
+            throw new NoSuchElementException("Ponto não localizado com o ID: " + id);
+
+        return point;
+    }
+
 }

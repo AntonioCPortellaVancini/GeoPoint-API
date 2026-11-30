@@ -77,6 +77,24 @@ public class PointRepository {
         }
     }
 
+    public boolean existsByName(String name) {
+        String sql = "SELECT COUNT(*) FROM points WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, name);
+        return count != null && count > 0;
+    }
+
+    public boolean existsByNameAndIdNot(String name, UUID id) {
+        String sql = "SELECT COUNT(*) FROM points WHERE LOWER(TRIM(name)) = LOWER(TRIM(?)) AND id <> ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, name, id);
+        return count != null && count > 0;
+    }
+
+    public boolean existsById(UUID id) {
+        String sql = "SELECT COUNT(*) FROM points WHERE id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, id);
+        return count != null && count > 0;
+    }
+
     public boolean deleteById(UUID id) {
         String sql = "DELETE FROM points WHERE id = ?";
         return jdbcTemplate.update(sql, id) > 0;

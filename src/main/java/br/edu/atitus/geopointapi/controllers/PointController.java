@@ -41,21 +41,21 @@ public class PointController {
     }
 
     @ExceptionHandler(NoSuchElementException.class)
-    public ResponseEntity<String> handleRuntimeException(NoSuchElementException exception) {
+    public ResponseEntity<String> handleNotFound(NoSuchElementException exception) {
         return ResponseEntity
                 .status(404)
                 .body(exception.getMessage());
     }
 
     @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<String> handleRuntimeException(RuntimeException exception) {
+    public ResponseEntity<String> handleBadRequest(RuntimeException exception) {
         return ResponseEntity
                 .status(400)
                 .body(exception.getMessage());
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<String> handleException(Exception exception) {
+    public ResponseEntity<String> handleInternalError(Exception exception) {
         return ResponseEntity
                 .status(500)
                 .body("Erro interno do servidor.");
